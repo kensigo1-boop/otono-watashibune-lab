@@ -1,0 +1,14 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>音の渡し舟 Lab（マイク安全選択版）</title>
+<style>
+*{box-sizing:border-box}body{background:#101729;color:#f5f7ff;font:14px/1.6 system-ui,sans-serif;margin:0;padding:18px;width:360px}h1{font-size:20px;margin:0 0 12px}small{color:#93e3ce;font-size:12px}div{display:flex;gap:12px}label{flex:1;min-width:0;display:block;font-weight:bold}input,select,button{width:100%;margin:4px 0 12px;padding:9px;background:#202e48;color:inherit;border:1px solid #465979;border-radius:9px;font:inherit}button{cursor:pointer;font-weight:bold}button:hover{border-color:#96e8d0}#start{background:#94e7d0;color:#112339}p,aside{font-size:13px;color:#c7d3e6;margin:6px 0 12px}aside{padding:10px;background:#242e42;border-left:3px solid #f9c578}output{display:block;color:#ffcf99;overflow-wrap:anywhere}a{color:#a9dcca}
+</style>
+<small>OTONO WATASHIBUNE　/　LAB 0.1.2 safe-mic</small>
+<h1>音の渡し舟 Lab（マイク安全選択版）</h1>
+<div><label>① 左<input id="left" value="AI 1" maxlength="32"></label><label>② 右<input id="right" value="AI 2" maxlength="32"></label></div>
+<label>このタブは誰のタブ？<select id="side"><option value="left">① 左</option><option value="right">② 右</option></select></label>
+<p>Muse接続ではルミのタブだけ「中継を設定」。仮想マイク送信は別画面。Museのタブには中継を設定しません。</p>
+<aside>相手タブの通知音を含む全音声が、このタブの通話サービスにマイク入力として届きます。許可を得た音声だけを共有してください。</aside>
+<button id="start">中継を設定</button><output id="msg" role="status"></output>
+<button id="mixer">左右の音声配置を開く（任意）</button>
+<button id="virtual">仮想マイクへの送信を開く（実験）</button>
+<a href="README.txt" target="_blank" rel="noopener">使い方・終了方法・プライバシー</a><script src="bridge.js"></script><script src="panel.js"></script></html>

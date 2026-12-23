@@ -1,0 +1,48 @@
+let ctx;
+const rows=[];
+function stop(r){r.gen++;
+r.stream?.getTracks().forEach(t=>t.stop());
+r.source?.disconnect();
+r.pan?.disconnect();
+r.stream=r.source=r.pan=null;
+r.button.textContent='タブを接続';
+r.status.textContent='未接続';
+r.button.disabled=false}
+for(const [key,def,pos] of [['left','AI 1',-1],['right','AI 2',1]]){const el=document.createElement('section');
+el.innerHTML='<input aria-label="名前"><select aria-label="音声位置"><option value="-1">左</option><option value="1">右</option></select><button>タブを接続</button><output>未接続</output>';
+document.getElementById('rows').append(el);
+const [name,side,button,status]=el.children;
+name.maxLength=32;
+name.value=localStorage.getItem(key)||def;
+name.oninput=()=>localStorage.setItem(key,name.value);
+side.value=pos;
+const r={button,status,gen:0};
+rows.push(r);
+side.onchange=()=>{if(r.pan)r.pan.pan.value=+side.value};
+button.onclick=async()=>{if(r.stream){stop(r);
+return}const gen=++r.gen;
+button.disabled=true;
+let s;
+try{if(!navigator.mediaDevices.getSupportedConstraints().suppressLocalAudioPlayback)throw Error('元音声の抑制に非対応');
+ctx??=new AudioContext();
+const resumed=ctx.resume();
+s=await navigator.mediaDevices.getDisplayMedia({video:{displaySurface:'browser'},audio:{suppressLocalAudioPlayback:true},selfBrowserSurface:'exclude',systemAudio:'exclude',surfaceSwitching:'exclude'});
+if(gen!==r.gen){s.getTracks().forEach(t=>t.stop());
+return}const v=s.getVideoTracks()[0],a=s.getAudioTracks()[0];
+if(v?.getSettings().displaySurface!=='browser'||!a||a.getSettings().suppressLocalAudioPlayback===false)throw Error('音声付きのChromeタブを選択してください');
+v.stop();
+await resumed;
+if(gen!==r.gen){s.getTracks().forEach(t=>t.stop());
+return}r.stream=s;
+r.source=ctx.createMediaStreamSource(new MediaStream([a]));
+r.pan=ctx.createStereoPanner();
+r.pan.pan.value=+side.value;
+r.source.connect(r.pan).connect(ctx.destination);
+a.onended=()=>{if(r.stream===s)stop(r)};
+button.textContent='解除';
+status.textContent='接続中'}catch(e){s?.getTracks().forEach(t=>t.stop());
+if(gen===r.gen){stop(r);
+status.textContent=e.message}}finally{if(gen===r.gen)button.disabled=false}}}
+function all(){rows.forEach(stop)}document.getElementById('stop').onclick=all;
+addEventListener('pagehide',all);
+

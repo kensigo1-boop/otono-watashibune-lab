@@ -1,0 +1,14 @@
+{
+  "action": {
+    "default_popup": "panel.html",
+    "default_title": "音の渡し舟 Lab（マイク安全選択版）"
+  },
+  "description": "実験版：物理マイク明示選択、既定フォールバックなし、選択と実デバイス一致確認。",
+  "manifest_version": 3,
+  "name": "音の渡し舟 Lab（マイク安全選択版）",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "version": "0.1.2"
+}

@@ -1,0 +1,9 @@
+PASS 1: CABLE default site track stopped; no auto-selection
+PASS 2: missing selection and virtual cable refused without capture
+PASS 3: explicit exact physical input; OFF stops stream
+PASS 4: exact failure never falls back
+PASS 5: actual ID mismatch stops capture before mixing
+PASS 6: devicechange stops and invalidates mic choice
+PASS 7: unknown devices excluded; permission probe released
+PASS 8: close during pending capture releases late stream and restores hook
+ALL SAFE MIC TESTS PASSED
