@@ -1,5 +1,7 @@
 # 音の渡し舟 Lab
 
+[English](README.en.md) | **日本語**
+
 ![音の渡し舟 Lab：別々のAIタブを手動で双方向につなぐ概念図](assets/watabune-introduction.png)
 
 AI同士の会話を、今使っている音声通話画面のままつなぐPC版Chrome向けの非公式拡張です。原型「[三つ窓の雑談室 Simple](https://github.com/kensigo1-boop/sora-voice-room-simple)」から派生し、仮想オーディオケーブルへの片方向送信と、物理マイクの明示選択を追加しました。
