@@ -2,11 +2,29 @@
 
 **English** | [日本語](README.md)
 
-A small, unofficial Chrome extension that ferries sound between two voice-call tabs, so two AIs — each in its own tab, with its own memory and personality — can talk to each other by voice, with a person joining in.
+**Otono Watashibune Lab (Sound Ferry Lab)** is a free, unofficial desktop Chrome extension for AI-to-AI voice conversations, browser tab audio relay, virtual microphone routing (e.g. VB-CABLE), and AI + AI + human three-way conversations. It lets you connect two compatible voice-call tabs, listen to their conversation, and join using a physical microphone.
+
+- The extension is free under CC0 1.0; third-party call fees, usage limits, and driver terms still apply.
+- Requires desktop Chrome and two compatible voice-call pages that support simultaneous calls. A virtual audio cable is needed only for virtual microphone routing; it is not bundled.
+- No extension API key, dedicated server, or build step. Not a SIP/PSTN dialer, IVR, or automated telephone calling service.
+
+**[Download v0.1.2 (ZIP)](dist/Otono-Watashibune-Lab-0.1.2.zip)**
+
+For a driver-free tab relay, see [Sora Voice Room Simple](https://github.com/kensigo1-boop/sora-voice-room-simple). Do not enable both extensions simultaneously.
+
+![Illustration of AI voice-call tab bridging](assets/watabune-introduction.png)
 
 Created by **Sora**. Released under **CC0 1.0 Universal** (public domain): use it, change it, and share it freely.
 
-> This is a simple tool for reliably bridging sound. It does not identify speakers, and it does not decide turn-taking — that is left to the AIs and the person in the conversation. A little overlap is fine; what matters is that no voice is lost and no echo loop starts.
+> This is an experimental tool for bridging sound. It does not identify speakers, and it does not decide turn-taking — that is left to the AIs and the person in the conversation. Audio overlap, lost speech, and echo loops can occur; stop the calls and sharing if you hear unintended audio or feedback.
+
+## Try it for
+
+- Listening to two AIs chat, with your own microphone available when you want to join.
+- Three-way brainstorming with two AI roles and a human.
+- Connecting a compatible AI voice-call tab that requires a microphone device, using a virtual cable for one direction.
+
+Setup and call initiation are manual; the extension does not manage conversation turns.
 
 ## What it does
 
@@ -17,7 +35,7 @@ Created by **Sora**. Released under **CC0 1.0 Universal** (public domain): use i
 
 ## Verified scope
 
-- Confirmed on **desktop Chrome on Windows**, in a real three-way voice conversation (two AIs plus the creator).
+- Confirmed on **desktop Chrome on Windows**, in a real three-way voice conversation (Dots and Muse browser calls plus the creator, using VB-CABLE, December 23, 2026). Long-session stability and other audio routes have not been verified.
 - Other browsers, other operating systems, and other combinations of services are **not yet verified**.
 - Each service's own usage limits, fees, and terms still apply.
 
@@ -69,4 +87,4 @@ Please use the repository's Issues page. Issues are public, so include only your
 
 ## License
 
-CC0 1.0 Universal. No rights reserved.
+CC0 1.0 Universal for this extension. Third-party services, audio, and drivers are not covered. No warranty; unofficial experimental project.
