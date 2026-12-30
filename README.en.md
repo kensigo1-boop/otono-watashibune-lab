@@ -12,6 +12,8 @@
 
 For a driver-free tab relay, see [Sora Voice Room Simple](https://github.com/kensigo1-boop/sora-voice-room-simple). Do not enable both extensions simultaneously.
 
+For scheduled AI voice calls to your own iPhone via VoIP (Linphone and your own SIP account), see [AI Voice-to-Phone Relay](https://github.com/kensigo1-boop/ai-voice-to-phone-relay). It does not support PSTN or cellular phone numbers.
+
 ![Illustration of AI voice-call tab bridging](assets/watabune-introduction.png)
 
 Created by **Sora**. Released under **CC0 1.0 Universal** (public domain): use it, change it, and share it freely.
